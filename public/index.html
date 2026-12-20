@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sky Cred</title>
+  <meta name="description" content="Type a city and get the weather in plain words: what it is, how it feels and what to wear.">
+  <meta name="theme-color" content="#120d24">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://cdn.weatherapi.com" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+        </span>
+        <h1 class="wordmark">SKY<span class="gold">CRED</span></h1>
+        <span class="badge"><span class="dot" aria-hidden="true"></span>LIVE WEATHER</span>
+      </div>
+      <p class="tagline">Check the sky’s <span class="grad">credit score</span> before you step out.</p>
+    </header>
+
+    <main>
+      <form class="search" id="search-form" role="search" autocomplete="off">
+        <label for="q" class="sr-only">City name</label>
+        <div class="combo">
+          <input id="q" name="q" type="text" inputmode="search" placeholder="Enter a city name…"
+                 role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions"
+                 maxlength="100" spellcheck="false" autocapitalize="words">
+          <ul id="suggestions" class="suggestions" role="listbox" aria-label="City suggestions" hidden></ul>
+        </div>
+        <button type="submit" id="search-btn" disabled>Search</button>
+      </form>
+
+      <nav aria-label="Popular cities">
+        <ul class="chips" id="chips"></ul>
+      </nav>
+
+      <div id="notice" class="notice" hidden>
+        <p id="notice-text"></p>
+        <button type="button" id="retry-btn" class="retry" hidden>Retry</button>
+      </div>
+      <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+
+      <section id="card-area" class="card-area" aria-label="Weather">
+        <div class="skeleton" id="skeleton" aria-hidden="true">
+          <div class="sk sk-title"></div><div class="sk sk-line"></div>
+          <div class="sk sk-temp"></div><div class="sk sk-block"></div>
+          <div class="sk-row"><div class="sk sk-tile"></div><div class="sk sk-tile"></div><div class="sk sk-tile"></div></div>
+        </div>
+
+        <article id="card" class="card" hidden>
+          <p id="loading-text" class="loading-text" hidden></p>
+          <p id="stale-text" class="stale" hidden></p>
+          <header class="card-head">
+            <h2 id="city"></h2>
+            <p id="place" class="muted"></p>
+            <p id="local-time" class="muted"></p>
+          </header>
+
+          <div class="now">
+            <p class="temp" id="temp"></p>
+            <div class="cond">
+              <img id="cond-icon" width="64" height="64" alt="">
+              <p id="cond-label"></p>
+            </div>
+          </div>
+          <p class="feels" id="feels"></p>
+
+          <section class="advice" aria-labelledby="advice-title">
+            <span class="advice-emoji" id="advice-emoji" role="img"></span>
+            <div>
+              <h3 id="advice-title"></h3>
+              <p id="advice-tip"></p>
+              <p id="advice-extra" class="extra" hidden></p>
+            </div>
+          </section>
+
+          <div class="feedback" id="feedback">
+            <span id="fb-q">Was this helpful?</span>
+            <div class="fb-btns" role="group" aria-labelledby="fb-q">
+              <button type="button" data-vote="up" aria-label="Yes, helpful"><span aria-hidden="true">👍</span></button>
+              <button type="button" data-vote="down" aria-label="No, not helpful"><span aria-hidden="true">👎</span></button>
+            </div>
+            <span id="fb-thanks" class="muted" hidden>Thanks for telling us.</span>
+          </div>
+
+          <ul class="stats">
+            <li><span class="stat-name">Humidity</span> <span class="stat-val" id="humidity"></span><span class="stat-word" id="humidity-word"></span></li>
+            <li><span class="stat-name">Wind</span> <span class="stat-val" id="wind"></span><span class="stat-word" id="wind-word"></span></li>
+            <li><span class="stat-name">UV</span> <span class="stat-val" id="uv"></span><span class="stat-word" id="uv-word"></span></li>
+          </ul>
+
+          <p id="updated" class="muted updated"></p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p><a href="https://www.weatherapi.com/" title="Free Weather API" target="_blank" rel="noopener">Powered by WeatherAPI.com</a></p>
+      <p>Not a real credit score, just vibes.</p>
+      <p class="small">No account needed. Your last city is saved only on this device, and we count anonymous usage to improve the app.</p>
+    </footer>
+  </div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

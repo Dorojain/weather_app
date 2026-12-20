@@ -1,0 +1,12 @@
+{
+  "name": "sky-cred",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sky Cred: type a city and get the weather in plain words.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env scripts/dev-server.js",
+    "test": "node --test test/"
+  }
+}
