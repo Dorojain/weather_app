@@ -76,3 +76,9 @@ build the goal dashboards.
 
 No accounts and no personal data. The last city and last card live only in the browser's localStorage.
 City queries are logged without user identifiers; IPs are used in memory for rate limiting only.
+
+## Deployment
+
+The Vercel project `sky-cred` is connected to this repo: every push to `main` deploys to production
+(https://sky-cred-beta.vercel.app), and other branches get preview deployments. `WEATHERAPI_KEY` is set in
+the Vercel project's environment variables.
