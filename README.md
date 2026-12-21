@@ -87,8 +87,7 @@ Phone ──► Sky Cred API (Vercel) ──► cache? ──yes──► answer
 
 ### Key decisions
 
-- **The key never reaches the browser.** It lives in Vercel’s encrypted environment variables. The earlier mockup
-  exposed it in the page source.
+- **The key never reaches the browser.** It lives in Vercel’s encrypted environment variables. 
 - **Round first, then apply rules.** Temperature, feels-like, wind and UV are rounded before any rule reads them, so
   a card showing 36°C always says “Scorching”, never “Warm”.
 - **Words must match the sky.** The advice title joins a temperature band (from feels-like) with a sky word (from the
